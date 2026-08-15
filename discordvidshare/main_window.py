@@ -186,7 +186,7 @@ class MainWindow(QMainWindow):
         self.size_spin = QDoubleSpinBox()
         self.size_spin.setRange(0.1, 100000.0)
         self.size_spin.setDecimals(1)
-        self.size_spin.setValue(10.0)
+        self.size_spin.setValue(20.0)
         self.unit_combo = QComboBox()
         self.unit_combo.addItems(["MB (10⁶)", "MiB (2²⁰)"])
         size_row = QHBoxLayout()
@@ -198,7 +198,7 @@ class MainWindow(QMainWindow):
         self.preset_combo = QComboBox()
         for label, _mb in SIZE_PRESETS:
             self.preset_combo.addItem(label)
-        self.preset_combo.setCurrentIndex(1)  # Discord free (10 MB)
+        self.preset_combo.setCurrentIndex(2)  # Discord free (20 MB)
         grid.addWidget(self.preset_combo, 1, 1)
 
         grid.addWidget(QLabel("Codec:"), 2, 0)
