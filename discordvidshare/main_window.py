@@ -34,6 +34,9 @@ SIZE_PRESETS = [
     ("Discord Nitro (500 MB)", 500),
 ]
 
+# Standard video resolutions
+RESOLUTION_OPTIONS = [144, 240, 360, 480, 720, 1080]
+
 
 class MainWindow(QMainWindow):
     def __init__(self) -> None:
@@ -221,8 +224,6 @@ class MainWindow(QMainWindow):
         grid.addWidget(QLabel("Resolution:"), 4, 0)
         self.res_combo = QComboBox()
         self.res_combo.addItem("Keep source", None)
-        self.res_combo.addItem("Downscale to 720p", 720)
-        self.res_combo.addItem("Downscale to 480p", 480)
         grid.addWidget(self.res_combo, 4, 1)
 
         self.estimate_label = QLabel("—")
@@ -392,6 +393,12 @@ class MainWindow(QMainWindow):
 
         self.info = info
         self.settings.setValue("last_dir", str(Path(path).parent))
+
+        self.res_combo.clear()
+        self.res_combo.addItem("Keep source", None)
+        for height in RESOLUTION_OPTIONS:
+            if self.info.height > height:
+                self.res_combo.addItem(f"Downscale to {height}p", height)
 
         self._in = 0.0
         self._out = info.duration
