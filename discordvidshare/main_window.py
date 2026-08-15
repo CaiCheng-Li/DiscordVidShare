@@ -27,7 +27,8 @@ VIDEO_FILTER = (
 # (label, megabytes) — Discord's common upload tiers plus a couple of extras.
 SIZE_PRESETS = [
     ("Custom", None),
-    ("Discord free (10 MB)", 10),
+    ("10 MB", 10),
+    ("Discord free (20 MB)", 20),
     ("25 MB", 25),
     ("Discord Nitro Basic (50 MB)", 50),
     ("100 MB", 100),
