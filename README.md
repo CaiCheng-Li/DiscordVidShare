@@ -1,7 +1,7 @@
 # DiscordVidShare
 
 A small Windows 10/11 desktop app to **trim a video clip and compress it to a target file
-size** — built for getting clips under upload limits (e.g. Discord's 10 / 25 / 50 / 500 MB
+size** — built for getting clips under upload limits (e.g. Discord's 10 / 20 / 25 / 50 / 500 MB
 tiers).
 
 - Load `mp4`, `mov`, `mkv`, `avi`, `webm`, and more (drag-and-drop or **Open**).
