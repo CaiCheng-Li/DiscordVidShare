@@ -27,12 +27,16 @@ VIDEO_FILTER = (
 # (label, megabytes) — Discord's common upload tiers plus a couple of extras.
 SIZE_PRESETS = [
     ("Custom", None),
-    ("Discord free (10 MB)", 10),
+    ("10 MB", 10),
+    ("Discord free (20 MB)", 20),
     ("25 MB", 25),
     ("Discord Nitro Basic (50 MB)", 50),
     ("100 MB", 100),
     ("Discord Nitro (500 MB)", 500),
 ]
+
+# Standard display heights offered when they are below the loaded video's resolution.
+RESOLUTION_OPTIONS = (144, 240, 360, 480, 720, 1080)
 
 
 class MainWindow(QMainWindow):
@@ -185,7 +189,7 @@ class MainWindow(QMainWindow):
         self.size_spin = QDoubleSpinBox()
         self.size_spin.setRange(0.1, 100000.0)
         self.size_spin.setDecimals(1)
-        self.size_spin.setValue(10.0)
+        self.size_spin.setValue(20.0)
         self.unit_combo = QComboBox()
         self.unit_combo.addItems(["MB (10⁶)", "MiB (2²⁰)"])
         size_row = QHBoxLayout()
@@ -197,7 +201,7 @@ class MainWindow(QMainWindow):
         self.preset_combo = QComboBox()
         for label, _mb in SIZE_PRESETS:
             self.preset_combo.addItem(label)
-        self.preset_combo.setCurrentIndex(1)  # Discord free (10 MB)
+        self.preset_combo.setCurrentIndex(2)  # Discord free (20 MB)
         grid.addWidget(self.preset_combo, 1, 1)
 
         grid.addWidget(QLabel("Codec:"), 2, 0)
@@ -221,8 +225,6 @@ class MainWindow(QMainWindow):
         grid.addWidget(QLabel("Resolution:"), 4, 0)
         self.res_combo = QComboBox()
         self.res_combo.addItem("Keep source", None)
-        self.res_combo.addItem("Downscale to 720p", 720)
-        self.res_combo.addItem("Downscale to 480p", 480)
         grid.addWidget(self.res_combo, 4, 1)
 
         self.estimate_label = QLabel("—")
@@ -392,6 +394,12 @@ class MainWindow(QMainWindow):
 
         self.info = info
         self.settings.setValue("last_dir", str(Path(path).parent))
+
+        self.res_combo.clear()
+        self.res_combo.addItem("Keep source", None)
+        for height in RESOLUTION_OPTIONS:
+            if info.height > height:
+                self.res_combo.addItem(f"Downscale to {height}p", height)
 
         self._in = 0.0
         self._out = info.duration
